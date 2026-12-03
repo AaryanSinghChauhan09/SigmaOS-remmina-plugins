@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: Apache-2.0
-//! SigmaOS-remmina-plugins — SigmaOS remmina-plugins component inspired by Linux Mint / Omarchy / Arch Linux.
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! SigmaOS-remmina-plugins — SigmaOS remmina-plugins component SigmaOS-native component
 //!
 //! Plugin registry: name-keyed plugins behind a trait object, fail-fast duplicate/missing.
 //! Principles: single responsibility, fail-fast, defensive programming,
