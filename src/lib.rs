@@ -91,6 +91,89 @@ impl PluginRegistry {
     }
 }
 
+/// A plugin backed by an external executable (remmina plugin scripts,
+/// helper binaries). `execute` runs the command and captures output.
+#[derive(Debug, Clone)]
+pub struct CommandPlugin {
+    name: String,
+    /// Command line executed via `sh -c`.
+    pub command: String,
+}
+
+impl CommandPlugin {
+    /// Create a plugin running `command` under `name`.
+    pub fn new(name: impl Into<String>, command: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            command: command.into(),
+        }
+    }
+}
+
+impl Plugin for CommandPlugin {
+    fn name(&self) -> &str {
+        &self.name
+    }
+
+    fn execute(&self) -> Result<String, PluginError> {
+        let output = std::process::Command::new("sh")
+            .arg("-c")
+            .arg(&self.command)
+            .output()
+            .map_err(|e| PluginError::ExecFailed(format!("{}: {e}", self.command)))?;
+        if output.status.success() {
+            Ok(String::from_utf8_lossy(&output.stdout).trim().to_string())
+        } else {
+            Err(PluginError::ExecFailed(format!(
+                "{}: exit {}",
+                self.command, output.status
+            )))
+        }
+    }
+}
+
+/// Load plugins from a directory: each executable file (or `*.remmina-plugin`
+/// script) becomes a CommandPlugin named by file stem, command = the path.
+pub fn load_dir(dir: &std::path::Path) -> Vec<CommandPlugin> {
+    let mut out = Vec::new();
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return out;
+    };
+    let mut paths: Vec<_> = entries
+        .filter_map(|e| e.ok())
+        .map(|e| e.path())
+        .filter(|p| {
+            p.is_file()
+                && (p.extension().is_some_and(|x| x == "remmina-plugin") || is_executable(p))
+        })
+        .collect();
+    paths.sort();
+    for p in paths {
+        let name = p
+            .file_stem()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        if name.is_empty() {
+            continue;
+        }
+        out.push(CommandPlugin::new(name, p.to_string_lossy().into_owned()));
+    }
+    out
+}
+
+#[cfg(unix)]
+fn is_executable(p: &std::path::Path) -> bool {
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::metadata(p)
+        .map(|m| m.permissions().mode() & 0o111 != 0)
+        .unwrap_or(false)
+}
+
+#[cfg(not(unix))]
+fn is_executable(_p: &std::path::Path) -> bool {
+    false
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
