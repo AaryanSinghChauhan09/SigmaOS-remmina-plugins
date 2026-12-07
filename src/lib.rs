@@ -49,12 +49,16 @@ pub struct PluginRegistry {
 
 impl PluginRegistry {
     /// Empty registry.
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
 
     /// Register a plugin; fails on empty name or duplicate.
     pub fn register(&mut self, plugin: Box<dyn Plugin>) -> Result<(), PluginError> {
         let n = plugin.name();
-        if n.trim().is_empty() { return Err(PluginError::EmptyName); }
+        if n.trim().is_empty() {
+            return Err(PluginError::EmptyName);
+        }
         if self.plugins.iter().any(|p| p.name() == n) {
             return Err(PluginError::Duplicate(n.to_string()));
         }
@@ -64,7 +68,9 @@ impl PluginRegistry {
 
     /// Run a plugin by name; fails if absent.
     pub fn run(&self, name: &str) -> Result<String, PluginError> {
-        self.plugins.iter().find(|p| p.name() == name)
+        self.plugins
+            .iter()
+            .find(|p| p.name() == name)
             .ok_or_else(|| PluginError::NotFound(name.to_string()))?
             .execute()
     }
@@ -75,10 +81,14 @@ impl PluginRegistry {
     }
 
     /// Number of plugins.
-    pub fn len(&self) -> usize { self.plugins.len() }
+    pub fn len(&self) -> usize {
+        self.plugins.len()
+    }
 
     /// Whether empty.
-    pub fn is_empty(&self) -> bool { self.plugins.is_empty() }
+    pub fn is_empty(&self) -> bool {
+        self.plugins.is_empty()
+    }
 }
 
 #[cfg(test)]
@@ -87,8 +97,12 @@ mod tests {
 
     struct Echo;
     impl Plugin for Echo {
-        fn name(&self) -> &str { "echo" }
-        fn execute(&self) -> Result<String, PluginError> { Ok("echo: ok".into()) }
+        fn name(&self) -> &str {
+            "echo"
+        }
+        fn execute(&self) -> Result<String, PluginError> {
+            Ok("echo: ok".into())
+        }
     }
 
     #[test]
@@ -102,14 +116,19 @@ mod tests {
     fn duplicate_fails() {
         let mut r = PluginRegistry::new();
         r.register(Box::new(Echo)).unwrap();
-        assert!(matches!(r.register(Box::new(Echo)), Err(PluginError::Duplicate(_))));
+        assert!(matches!(
+            r.register(Box::new(Echo)),
+            Err(PluginError::Duplicate(_))
+        ));
     }
 
     #[test]
     fn run_missing_fails() {
-        assert!(matches!(PluginRegistry::new().run("x"), Err(PluginError::NotFound(_))));
+        assert!(matches!(
+            PluginRegistry::new().run("x"),
+            Err(PluginError::NotFound(_))
+        ));
     }
-
 }
 
 /// Backwards-compatible component handle (kept for existing callers/tests).
@@ -121,7 +140,9 @@ pub struct Component {
 impl Component {
     /// Create the component handle.
     pub fn new() -> Self {
-        Self { name: "SigmaOS Component" }
+        Self {
+            name: "SigmaOS Component",
+        }
     }
 
     /// Component label.
