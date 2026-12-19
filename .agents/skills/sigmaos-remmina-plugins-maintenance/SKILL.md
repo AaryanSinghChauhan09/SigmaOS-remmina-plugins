@@ -1,6 +1,6 @@
 ---
 name: sigmaos-remmina-plugins-maintenance
-description: Maintain SigmaOS-remmina-plugins (system): No GitHub description is set; component scope remains unclassified.
+description: "Maintain SigmaOS-remmina-plugins (system): No GitHub description is set; component scope remains unclassified."
 ---
 
 # SigmaOS-remmina-plugins Maintenance & Parity Skill
