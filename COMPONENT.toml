@@ -3,7 +3,7 @@ name = "SigmaOS-remmina-plugins"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "No GitHub description is set; component scope remains unclassified."
+description = "Plugin registry: name-keyed plugins behind a trait object, fail-fast duplicate/missing"
 upstream = []
 
 [contract]
