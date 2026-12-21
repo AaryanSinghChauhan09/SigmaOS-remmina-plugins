@@ -1,6 +1,6 @@
 # SigmaOS-remmina-plugins Component Wiki
 
-No GitHub description is set; component scope remains unclassified
+Plugin registry: name-keyed plugins behind a trait object, fail-fast duplicate/missing
 
 ## Component contract
 

@@ -1,10 +1,10 @@
 # SigmaOS-remmina-plugins
 
-No GitHub description is set; component scope remains unclassified
+Plugin registry: name-keyed plugins behind a trait object, fail-fast duplicate/missing
 
 ## Overview
 
-`SigmaOS-remmina-plugins` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-remmina-plugins` — Plugin registry: name-keyed plugins behind a trait object, fail-fast duplicate/missing. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
