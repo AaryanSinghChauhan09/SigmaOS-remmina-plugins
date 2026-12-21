@@ -7,7 +7,7 @@ description = "Plugin registry: name-keyed plugins behind a trait object, fail-f
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-remmina-plugins"]
 depends_on = []
 
 [maturity]
