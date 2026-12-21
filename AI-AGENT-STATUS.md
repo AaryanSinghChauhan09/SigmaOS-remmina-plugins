@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-remmina-plugins
 - **Description:** Plugin registry: name-keyed plugins behind a trait object, fail-fast duplicate/missing
-- **Implementation:** Rust crate — 2 source file(s), ~332 LOC
+- **Implementation:** Rust — 3 source file(s), ~342 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** docs(readme): regenerate with extracted CLI usage (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
