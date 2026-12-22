@@ -4,7 +4,7 @@ Plugin registry: name-keyed plugins behind a trait object, fail-fast duplicate/m
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-remmina-plugins`
 - **Maturity:** Implemented
 - **Language:** rust
 
