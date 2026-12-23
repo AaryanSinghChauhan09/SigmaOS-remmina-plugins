@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Plugin registry: name-keyed plugins behind a trait object, fail-fast duplicate/missing"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
